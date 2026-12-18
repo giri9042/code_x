@@ -1,0 +1,26 @@
+{
+  "name": "opera360",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OPERA360 – Smart Business Operations Management Platform",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c blue,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "reset": "npm run reset -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "puppeteer-core": "^26.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
